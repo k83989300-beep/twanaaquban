@@ -1,0 +1,391 @@
+[4/21/2026 10:29 PM] سمیر: * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #c5a059;
+    --gold-dark: #a07e3f;
+    --gold-light: rgba(197, 160, 89, 0.2);
+    --dark: #0a0a0a;
+    --card-bg: rgba(10, 10, 10, 0.85);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Noto Kufi Arabic', 'Segoe UI', Tahoma, sans-serif;
+    background: #000;
+    color: white;
+    scroll-behavior: smooth;
+}
+
+/* باگراوندی پشتەوە */
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+                      url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+}
+
+.bg-overlay::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(to top, #000, transparent);
+    pointer-events: none;
+}
+
+/* شاشەی چوونەژوورەوە */
+#loginScreen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.98);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.login-card {
+    background: #111;
+    padding: 40px 35px;
+    border-radius: 32px;
+    border: 2px solid var(--gold);
+    text-align: center;
+    width: 90%;
+    max-width: 380px;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.6);
+    animation: fadeScale 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes fadeScale {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.login-card h2 {
+    color: var(--gold);
+    margin-bottom: 25px;
+    font-size: 1.9rem;
+    letter-spacing: -0.5px;
+}
+
+#loginPhone {
+    width: 100%;
+    padding: 16px;
+    border-radius: 50px;
+    border: 1px solid #333;
+    background: #1a1a1a;
+    color: white;
+    font-size: 1rem;
+    text-align: center;
+    font-family: inherit;
+    outline: none;
+    direction: ltr;
+    transition: 0.2s;
+}
+
+#loginPhone:focus {
+    border-color: var(--gold);
+    background: #000;
+}
+
+.login-card p {
+    color: #aaa;
+    margin-top: 18px;
+    font-size: 12px;
+}
+
+/* ناوبەری سەرەوە */
+.navbar {
+    background: rgba(0,0,0,0.92);
+    padding: 15px 6%;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.logo {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 1.7rem;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 8px rgba(197,160,89,0.3);
+}
+
+.admin-btn {
+    background: rgba(197,160,89,0.15);
+    border: 1px solid var(--gold);
+    padding: 8px 22px;
+    border-radius: 40px;
+    color: var(--gold);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.admin-btn:hover {
+    background: var(--gold);
+    color: #000;
+    transform: scale(1.02);
+}
+
+/* کانتێنەری سەرەکی */
+.container {
+    max-width: 1300px;
+    margin: 30px auto;
+    padding: 20px 24px;
+}
+
+/* پەنێڵی ئەدمین */
+#adminPanel {
+    display: none;
+    background: rgba(197, 160, 89, 0.08);
+    backdrop-filter: blur(12px);
+    padding: 28px;
+    border-radius: 32px;
+    border: 1px dashed var(--gold);
+    margin-bottom: 40px;
+}
+
+#adminPanel h3 {
+    color: var(--gold);
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* گرید بۆ فۆرم و خانەکان */
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    background: rgba(255,255,255,0.04);
+    padding: 30px 28px;
+    border-radius: 38px;
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    transition: 0.2s;
+}
+
+label {
+    color: var(--gold);
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+[4/21/2026 10:29 PM] سمیر: select, input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 60px;
+    border: 1px solid #2c2c2c;
+    background: #0c0c0c;
+    color: white;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.2s;
+}
+
+select:focus, input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 5px rgba(197,160,89,0.5);
+}
+
+/* دوگمە سەرەکی */
+.btn-main {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    padding: 16px 24px;
+    width: 100%;
+    border-radius: 60px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.25s;
+    font-family: inherit;
+}
+
+.btn-main:hover {
+    background: #fff;
+    transform: scale(1.01);
+    box-shadow: 0 8px 18px rgba(197,160,89,0.3);
+}
+
+/* کارتەکانی پیشاندانی پارچە */
+.product-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 28px;
+    margin-top: 50px;
+}
+
+.item-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(4px);
+    border-radius: 28px;
+    border: 1px solid #2a2a2a;
+    overflow: hidden;
+    transition: all 0.25s ease;
+    cursor: default;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+}
+
+.item-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 18px 30px rgba(197,160,89,0.2);
+}
+
+.item-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.item-card:hover img {
+    transform: scale(1.02);
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.item-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.4rem;
+    color: var(--gold);
+}
+
+.car-year {
+    color: #aaa;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.price-tag {
+    color: var(--gold);
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.request-btn {
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    padding: 10px;
+    width: 100%;
+    border-radius: 40px;
+    font-weight: bold;
+    margin-top: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+
+.request-btn:hover {
+    background: var(--gold);
+    color: #000;
+}
+
+/* پێنە */
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    border-top: 1px solid #222;
+    margin-top: 80px;
+    background: rgba(0,0,0,0.6);
+}
+
+.location-link {
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    padding: 12px 30px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-top: 20px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.location-link:hover {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+}
+
+/* وەڵامدانەوە بۆ مۆبایل و شاشە بچووکەکان */
+@media (max-width: 768px) {
+    .container { 
+        padding: 15px; 
+    }
+    .search-grid { 
+        gap: 12px; 
+    }
+    .logo { 
+        font-size: 1.3rem; 
+    }
+    .btn-main { 
+        padding: 14px; 
+    }
+    .login-card {
+        padding: 30px 25px;
+    }
+    .login-card h2 {
+        font-size: 1.5rem;
+    }
+    .navbar {
+        padding: 12px 4%;
+    }
+    .admin-btn {
+        padding: 6px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-display {
+        grid-template-columns: 1fr;
+    }
+    .search-box {
+        padding: 20px 18px;
+    }
+    .card-content {
+        padding: 15px;
+    }
+    .item-card h3 {
+        font-size: 1.2rem;
+    }
+    .price-tag {
+        font-size: 1.2rem;
+    }
+}

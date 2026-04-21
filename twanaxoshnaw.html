@@ -1,0 +1,453 @@
+[4/21/2026 9:27 PM] سمیر: <!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AUTO PARTS IRAQ - بازاڕی ئۆنلاین پارچەکانی ئۆتۆمۆبیل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c5a059;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Noto Kufi Arabic', 'Segoe UI', Tahoma, sans-serif;
+            background: #000;
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+                              url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+        }
+
+        #loginScreen {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.98);
+            backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+        .login-card {
+            background: #111;
+            padding: 40px 35px;
+            border-radius: 32px;
+            border: 2px solid var(--gold);
+            text-align: center;
+            width: 90%;
+            max-width: 380px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.6);
+        }
+        .login-card h2 {
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-size: 1.9rem;
+        }
+        #loginPhone {
+            width: 100%;
+            padding: 16px;
+            border-radius: 50px;
+            border: 1px solid #333;
+            background: #1a1a1a;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            font-family: inherit;
+            outline: none;
+            direction: ltr;
+        }
+        #loginPhone:focus {
+            border-color: var(--gold);
+        }
+        .btn-main {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 14px 24px;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-family: inherit;
+            margin-top: 20px;
+        }
+        .btn-main:hover {
+            background: #fff;
+        }
+
+        .navbar {
+            background: rgba(0,0,0,0.92);
+            padding: 15px 6%;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .logo {
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 1.7rem;
+        }
+        .admin-btn {
+            background: rgba(197,160,89,0.15);
+            border: 1px solid var(--gold);
+            padding: 8px 22px;
+            border-radius: 40px;
+            color: var(--gold);
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 20px 24px;
+        }
+        #adminPanel {
+[4/21/2026 9:27 PM] سمیر: display: none;
+            background: rgba(197, 160, 89, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 28px;
+            border-radius: 32px;
+            border: 1px dashed var(--gold);
+            margin-bottom: 40px;
+        }
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        .search-box {
+            background: rgba(255,255,255,0.04);
+            padding: 30px 28px;
+            border-radius: 38px;
+            backdrop-filter: blur(12px);
+        }
+        label {
+            color: var(--gold);
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        select, input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 60px;
+            border: 1px solid #2c2c2c;
+            background: #0c0c0c;
+            color: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        select:focus, input:focus {
+            border-color: var(--gold);
+        }
+        .product-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 28px;
+            margin-top: 50px;
+        }
+        .item-card {
+            background: rgba(10,10,10,0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            border: 1px solid #2a2a2a;
+            overflow: hidden;
+            transition: 0.25s;
+        }
+        .item-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        .item-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .item-card h3 {
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+        .price-tag {
+            color: var(--gold);
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+        .request-btn {
+            background: transparent;
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            padding: 10px;
+            width: 100%;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        footer {
+            text-align: center;
+            padding: 45px 20px;
+            border-top: 1px solid #222;
+            margin-top: 80px;
+        }
+        .location-link {
+            color: var(--gold);
+            text-decoration: none;
+            border: 1px solid var(--gold);
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        @media (max-width: 680px) {
+            .container { padding: 15px; }
+            .logo { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-overlay"></div>
+
+<div id="loginScreen">
+    <div class="login-card">
+        <h2>🔧 AUTO PARTS IRAQ</h2>
+        <input type="tel" id="loginPhone" placeholder=" (ژمارە مۆبایل)" autocomplete="off" inputmode="numeric">
+        <button class="btn-main" onclick="doLogin()">چوونەژوورەوە</button>
+        <p style="color:#aaa; margin-top: 18px; font-size: 12px;"></p>
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="logo">🔧 AUTO PARTS IRAQ</div>
+    <button class="admin-btn" onclick="askAdmin()">Admin</button>
+</nav>
+
+<div class="container">
+    <div id="adminPanel">
+        <h3>⚙️ Admin - زیادکردنی پارچە</h3>
+[4/21/2026 9:27 PM] سمیر: <div class="search-grid">
+            <input type="text" id="admName" placeholder="ناوی پارچە">
+            <input type="text" id="admCar" placeholder="جۆری سەیارە">
+            <input type="text" id="admYear" placeholder="ساڵ">
+            <input type="text" id="admPrice" placeholder="نرخ">
+            <input type="text" id="admImg" placeholder="لینکی وێنە">
+        </div>
+        <button class="btn-main" onclick="adminAdd()">بڵاوکردنەوە</button>
+    </div>
+
+    <div class="search-box">
+        <div class="search-grid">
+            <div>
+                <label>مارکە</label>
+                <select id="brand" onchange="syncModels()">
+                    <option value="">هەڵبژێرە</option>
+                    <option>Mercedes-Benz</option><option>BMW</option><option>Toyota</option>
+                    <option>GMC</option><option>Nissan</option><option>BYD</option><option>Mitsubishi</option>
+                </select>
+            </div>
+            <div>
+                <label>جۆر</label>
+                <select id="model"><option>سەرەتا مارکە هەڵبژێرە</option></select>
+            </div>
+            <div>
+                <label>ساڵ</label>
+                <select id="year"></select>
+            </div>
+            <div>
+                <label>بەش</label>
+                <select id="categoryFilter">
+                    <option value="all">هەموو</option>
+                    <option>بەدی کیت</option><option>ناوەوە</option><option>میکانیک</option><option>کارەبایی</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn-main" onclick="filterProducts()">گەڕان</button>
+    </div>
+
+    <div class="product-display" id="displayArea"></div>
+</div>
+
+<footer>
+    <p>📍 هەولێر - ئازادی سانتەری مستار پۆلیش قاتی سارەوە</p>
+    <a href="https://maps.app.goo.gl/KFoyJJJyHdTmqU136?g_st=ic" target="_blank" class="location-link">🗺️ بینینی لۆکەیشن</a>
+    <p style="margin-top: 20px;">&copy; 2025 AUTO PARTS IRAQ</p>
+</footer>
+
+<script>
+    const modelsData = {
+        'Mercedes-Benz': ['E-Class', 'C-Class', 'S-Class', 'G-Class'],
+        'BMW': ['X5', 'X6', 'M4', '5 Series'],
+        'Toyota': ['Land Cruiser', 'Camry', 'Corolla', 'Hilux'],
+        'GMC': ['Yukon', 'Sierra', 'Acadia'],
+        'Nissan': ['Patrol', 'Altima', 'X-Terra'],
+        'BYD': ['F3', 'Han', 'Song'],
+        'Mitsubishi': ['Pajero', 'Lancer', 'L200']
+    };
+
+    function syncModels() {
+        let brand = document.getElementById('brand').value;
+        let modelSel = document.getElementById('model');
+        modelSel.innerHTML = '';
+        if (modelsData[brand]) {
+            modelsData[brand].forEach(m => {
+                let opt = document.createElement('option');
+                opt.innerText = m;
+                modelSel.appendChild(opt);
+            });
+        } else {
+            modelSel.innerHTML = '<option>سەرەتا مارکە هەڵبژێرە</option>';
+        }
+    }
+
+    let yearSel = document.getElementById('year');
+    for (let i = 2026; i >= 1980; i--) {
+        let opt = document.createElement('option');
+        opt.value = i;
+        opt.innerText = i;
+        yearSel.appendChild(opt);
+    }
+
+    // تەنها پشتڕاستکردنەوەی درێژی 11 ژمارە
+    function isValidPhone(phone) {
+        let clean = phone.trim();
+        return /^\d{11}$/.test(clean);
+    }
+
+    function doLogin() {
+        let input = document.getElementById('loginPhone');
+        let phone = input.value.trim();
+        if (isValidPhone(phone)) {
+            localStorage.setItem('user_active', 'true');
+            document.getElementById('loginScreen').style.display = 'none';
+        } else {
+            alert('تکایە ١١ ژمارەی ڕێک بنووسە (بێ پیت یان بۆشایی)');
+            input.value = '';
+            input.focus();
+        }
+    }
+
+    if (localStorage.getItem('user_active')) {
+        document.getElementById('loginScreen').style.display = 'none';
+    }
+[4/21/2026 9:27 PM] سمیر: function askAdmin() {
+        let code = prompt("کۆدی ئەدمین:");
+        if (code === "1234") {
+            let panel = document.getElementById('adminPanel');
+            panel.style.display = panel.style.display === 'none' || panel.style.display === '' ? 'block' : 'none';
+        } else {
+            alert("کۆد هەڵەیە!");
+        }
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function adminAdd() {
+        let name = document.getElementById('admName').value.trim();
+        let car = document.getElementById('admCar').value.trim();
+        let year = document.getElementById('admYear').value.trim();
+        let price = document.getElementById('admPrice').value.trim();
+        let img = document.getElementById('admImg').value.trim();
+        if (!name  !car  !year || !price) {
+            alert('تکایە هەموو خانەکان پڕ بکەوە');
+            return;
+        }
+        if (!img) img = 'https://via.placeholder.com/300x200?text=Part';
+        if (!price.startsWith('$') && !price.startsWith('دینار')) price = '$ ' + price;
+        let card = 
+            <div class="item-card">
+                <img src="${escapeHtml(img)}" alt="${escapeHtml(name)}" onerror="this.src='https://via.placeholder.com/300x200'">
+                <div class="card-content">
+                    <h3>${escapeHtml(name)}</h3>
+                    <div>${escapeHtml(car)} (${escapeHtml(year)})</div>
+                    <div class="price-tag">${escapeHtml(price)}</div>
+                    <button class="request-btn" onclick="alert('✅ داواکاری نێردرا')">داواکردن</button>
+                </div>
+            </div>;
+        document.getElementById('displayArea').insertAdjacentHTML('afterbegin', card);
+        alert('پارچە زیاد کرا');
+        document.getElementById('admName').value = '';
+        document.getElementById('admCar').value = '';
+        document.getElementById('admYear').value = '';
+        document.getElementById('admPrice').value = '';
+        document.getElementById('admImg').value = '';
+    }
+
+    function filterProducts() {
+        let cat = document.getElementById('categoryFilter').value;
+        let cards = document.querySelectorAll('.item-card');
+        if (cat === 'all') {
+            cards.forEach(c => c.style.display = 'block');
+        } else {
+            cards.forEach(c => c.style.display = 'block');
+            alert('پاڵاوتنی بەپێی بەش: ' + cat);
+        }
+    }
+
+    function addSamples() {
+        let area = document.getElementById('displayArea');
+        if (area.children.length === 0) {
+            let samples = [
+                { name: 'بەدی کیت AMG', car: 'Mercedes C-Class', year: '2023', price: '$450', img: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500' },
+                { name: 'پێلاک بڵێک', car: 'BMW X5', year: '2022', price: '120,000 دینار', img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=500' }
+            ];
+            samples.forEach(s => {
+                let html = 
+                    <div class="item-card">
+                        <img src="${s.img}" alt="${s.name}" onerror="this.src='https://via.placeholder.com/300x200'">
+                        <div class="card-content">
+                            <h3>${s.name}</h3>
+                            <div>${s.car} (${s.year})</div>
+                            <div class="price-tag">${s.price}</div>
+                            <button class="request-btn" onclick="alert('داواکاری بۆ نموونە')">داواکردن</button>
+                        </div>
+                    </div>;
+                area.insertAdjacentHTML('beforeend', html);
+            });
+        }
+    }
+    addSamples();
+</script>
+</body>
+</html>
